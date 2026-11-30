@@ -21,10 +21,10 @@
 <body>
 <main>
   <h1>Política de privacidade — UniSkin</h1>
-  <p class="upd">Última atualização: 28 de novembro de 2026</p>
+  <p class="upd">Última atualização: 30 de novembro de 2026</p>
 
   <div class="box">
-    <strong>Resumo:</strong> sem conta, o UniSkin guarda seus dados só no navegador e envia ao servidor do UniSkin apenas os <em>nomes dos títulos e dos canais</em> que aparecem na tela, para buscar capas, episódios e a programação da TV. Se você criar uma conta (opcional), guardamos seu e-mail, um código derivado da senha, o seu progresso de reprodução, a sua "Minha lista" e a lista dos aparelhos conectados. O controle pelo celular e o "Assistir junto" (beta) passam pelo servidor só na memória, enquanto estão em uso, sem ir para o banco de dados. Nada é vendido nem usado para anúncios, e você pode excluir a conta a qualquer momento.
+    <strong>Resumo:</strong> sem conta, o UniSkin guarda seus dados só no navegador e envia ao servidor do UniSkin apenas os <em>nomes dos títulos e dos canais</em> que aparecem na tela, para buscar capas, episódios e a programação da TV. Se você criar uma conta (opcional), guardamos seu e-mail, um código derivado da senha, o nome e a foto do perfil, os gêneros e títulos que você curte, o seu progresso de reprodução, a sua "Minha lista" e a lista dos aparelhos conectados. Para segurança, o servidor registra o endereço IP e o navegador das entradas na conta e de pedidos suspeitos por tempo limitado. O controle pelo celular e o "Assistir junto" (beta) passam pelo servidor só na memória, enquanto estão em uso, sem ir para o banco de dados. Nada é vendido nem usado para anúncios, e você pode excluir a conta a qualquer momento.
   </div>
 
   <h2>O que é o UniSkin</h2>
@@ -57,6 +57,9 @@
         <li><strong>Progresso de reprodução</strong> (o mesmo descrito acima), para recuperar o "Continue assistindo" em outro computador e no celular.</li>
         <li><strong>Marcações de abertura</strong> que você fizer no player (título, temporada, episódio e o início e o fim do trecho). Elas são combinadas com as de outros usuários, sem mostrar quem marcou, para exibir o botão "Pular abertura" para todos.</li>
         <li><strong>Minha lista</strong> (nome do título, endereço da página e capa), para aparecer igual em todos os seus aparelhos.</li>
+        <li><strong>Perfil</strong> (se você preencher): o nome que aparece no app e nas salas e a foto, guardada como uma imagem pequena no servidor do UniSkin.</li>
+        <li><strong>Gostos</strong>: os gêneros e os títulos que você escolher ao configurar a conta ou marcar com "Curtir" (nome, ano, capa e código do título no TMDB) e se o "Surpreenda-me" sorteia filmes, séries ou os dois.</li>
+        <li><strong>Sugestões</strong>: as fileiras "Para você" e o "Surpreenda-me" do UniSkin Control são calculados <strong>no servidor do UniSkin</strong>, a partir dos seus gostos e do seu progresso (quanto tempo de cada título), junto com dados públicos dos títulos no TMDB (gêneros, elenco, direção). O resultado desse cálculo fica só na memória do servidor por alguns minutos e não é guardado nem compartilhado.</li>
         <li><strong>Aparelhos conectados</strong>: para cada sessão, se é a extensão ou o controle, o navegador e o sistema informados pelo aparelho (por exemplo, "Chrome no Android"), quando entrou e quando foi usada por último. Serve para você ver e desconectar aparelhos em "Aparelhos conectados". A sessão da extensão vale 180 dias; a do controle, 30 dias desde o último uso.</li>
       </ul>
     </li>
@@ -76,12 +79,17 @@
       </ul>
     </li>
   </ul>
-  <p>O servidor usa o seu endereço IP somente na memória, por alguns minutos, para limitar o excesso de pedidos e tentativas de senha. O servidor web pode manter registros técnicos de acesso (data, endereço IP e página pedida) por tempo limitado, para segurança e diagnóstico.</p>
+  <p><strong>Segurança.</strong> Para proteger as contas e o servidor contra ataques, o servidor do UniSkin guarda:</p>
+  <ul>
+    <li><strong>Registro de segurança da conta</strong>: entradas e saídas, senhas erradas, criação e exclusão de conta, troca de senha e desconexão de aparelhos, com data, e-mail, endereço IP e navegador. Fica guardado por até 180 dias e serve só para investigar abusos (por exemplo, alguém tentando adivinhar a sua senha).</li>
+    <li><strong>Pedidos suspeitos</strong>: quando um endereço IP faz pedidos típicos de ataque (procurar arquivos do servidor, testar muitas senhas, endereços que não existem em sequência, excesso de pedidos), o servidor guarda esse IP, o navegador informado, o tipo de sinal e exemplos dos endereços pedidos, para bloquear o IP se preciso. Fica guardado até 30 dias depois do último pedido suspeito.</li>
+    <li>Fora isso, o endereço IP é usado só na memória, por alguns minutos, para limitar o excesso de pedidos. O servidor web pode manter registros técnicos de acesso (data, endereço IP e página pedida) por tempo limitado, para segurança e diagnóstico.</li>
+  </ul>
   <p>Os dados da conta ficam em um banco de dados privado no servidor do UniSkin e não são compartilhados, vendidos nem usados para anúncios ou criação de perfil.</p>
 
   <h2>Serviços de terceiros</h2>
   <ul>
-    <li><strong>TMDB</strong> (The Movie Database): o servidor do UniSkin consulta o TMDB pelos nomes dos títulos. O TMDB não recebe seus dados pessoais. Dados e imagens: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</li>
+    <li><strong>TMDB</strong> (The Movie Database): o servidor do UniSkin consulta o TMDB pelos nomes e códigos dos títulos. O TMDB não recebe seus dados pessoais. Dados e imagens: TMDB. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</li>
     <li><strong>Imagens</strong>: as capas são carregadas de <code>s3.nexusnerds.com.br</code> (cópia das imagens do TMDB mantida pelo desenvolvedor) ou de <code>image.tmdb.org</code>. Como em qualquer imagem da internet, esse servidor recebe o pedido da imagem, incluindo seu endereço IP.</li>
     <li><strong>Programação da TV</strong>: o servidor do UniSkin baixa, algumas vezes por dia, grades de programação públicas e gratuitas (o projeto <a href="https://github.com/limaalef/BrazilTVEPG">BrazilTVEPG</a> e o <a href="https://iptv-epg.org">IPTV-EPG.org</a>). Nenhum dado seu vai para essas fontes: quem baixa é o servidor, não o seu navegador.</li>
     <li><strong>mi.tv</strong>: nos canais sem programação, o controle mostra um link para o guia do mi.tv. A página só abre se você tocar no link; a partir daí vale a política de privacidade do mi.tv.</li>
@@ -102,7 +110,7 @@
 
   <h2>Seus direitos e como apagar os dados</h2>
   <ul>
-    <li><strong>Excluir a conta</strong>: no menu da extensão, clique em "Conta ✓" → "Excluir minha conta" e confirme com a senha. A conta, as sessões, todo o progresso, a Minha lista e as marcações de abertura guardados no servidor são apagados na hora, sem possibilidade de recuperação.</li>
+    <li><strong>Excluir a conta</strong>: no menu da extensão, clique em "Conta ✓" → "Excluir minha conta" e confirme com a senha. A conta, as sessões, o perfil (nome e foto), os gostos, todo o progresso, a Minha lista e as marcações de abertura guardados no servidor são apagados na hora, sem possibilidade de recuperação. O registro de segurança (inclusive o da própria exclusão) continua guardado, com o e-mail, até completar 180 dias, e então é apagado.</li>
     <li><strong>Desconectar aparelhos</strong>: no UniSkin Control, menu → "Aparelhos conectados", desconecte um aparelho ou todos os outros. A troca de senha também desconecta todos os outros aparelhos na hora.</li>
     <li><strong>Sair da conta</strong>: encerra a sessão neste navegador ou celular; os dados da conta continuam no servidor até você excluí-la.</li>
     <li><strong>Dados do navegador</strong>: remover a extensão em <code>chrome://extensions</code> apaga tudo o que ela guardou no navegador. No celular, sair do UniSkin Control apaga a sessão guardada nele.</li>
