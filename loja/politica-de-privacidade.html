@@ -21,14 +21,14 @@
 <body>
 <main>
   <h1>Política de privacidade — UniSkin</h1>
-  <p class="upd">Última atualização: 30 de novembro de 2026</p>
+  <p class="upd">Última atualização: 14 de dezembro de 2026</p>
 
   <div class="box">
-    <strong>Resumo:</strong> sem conta, o UniSkin guarda seus dados só no navegador e envia ao servidor do UniSkin apenas os <em>nomes dos títulos e dos canais</em> que aparecem na tela, para buscar capas, episódios e a programação da TV. Se você criar uma conta (opcional), guardamos seu e-mail, um código derivado da senha, o nome e a foto do perfil, os gêneros e títulos que você curte, o seu progresso de reprodução, a sua "Minha lista" e a lista dos aparelhos conectados. Para segurança, o servidor registra o endereço IP e o navegador das entradas na conta e de pedidos suspeitos por tempo limitado. O controle pelo celular e o "Assistir junto" (beta) passam pelo servidor só na memória, enquanto estão em uso, sem ir para o banco de dados. Nada é vendido nem usado para anúncios, e você pode excluir a conta a qualquer momento.
+    <strong>Resumo:</strong> sem conta, o UniSkin guarda seus dados só no navegador e envia ao servidor do UniSkin apenas os <em>nomes dos títulos e dos canais</em> que aparecem na tela, para buscar capas, episódios e a programação da TV. Se você criar uma conta (opcional), guardamos seu e-mail, um código derivado da senha, o nome e a foto do perfil, os gêneros e títulos que você curte, o seu progresso de reprodução (na UniTV e, se você usar, no Zxplay), a sua "Minha lista", as suas playlists e a lista dos aparelhos conectados. Para segurança, o servidor registra o endereço IP e o navegador das entradas na conta e de pedidos suspeitos por tempo limitado. O controle pelo celular e o "Assistir junto" (beta) passam pelo servidor só na memória, enquanto estão em uso, sem ir para o banco de dados. Nada é vendido nem usado para anúncios, e você pode excluir a conta a qualquer momento.
   </div>
 
   <h2>O que é o UniSkin</h2>
-  <p>UniSkin é uma extensão para o Google Chrome (e navegadores baseados nele) que muda a aparência e acrescenta funções no site UniTV Web (<code>uvweboficial.com</code>). Ela vem com o <strong>UniSkin Control</strong> (<code>control.uniskin.appsy.app.br</code>), um site para usar o celular como controle remoto do computador. É um projeto independente e não oficial, sem ligação com a UniTV.</p>
+  <p>UniSkin é uma extensão para o Google Chrome (e navegadores baseados nele) que muda a aparência e acrescenta funções no site UniTV Web (<code>uvweboficial.com</code>). Se você ligar a opção "Visual no Zxplay" (o Chrome pede a sua permissão), ela faz o mesmo no site Zxplay (<code>zxweb.online</code>), e o player do Zxplay passa a tocar dentro de uma página da extensão, buscando o vídeo nos servidores do próprio Zxplay. Ela vem com o <strong>UniSkin Control</strong> (<code>control.uniskin.appsy.app.br</code>), um site para usar o celular como controle remoto do computador. É um projeto independente e não oficial, sem ligação com a UniTV.</p>
 
   <h2>Dados que ficam no seu navegador</h2>
   <p>A extensão guarda localmente, no armazenamento do próprio Chrome (<code>chrome.storage</code>) e da página:</p>
@@ -40,6 +40,7 @@
     <li><strong>Marcações de abertura</strong> que você fizer no player.</li>
     <li><strong>Minha lista</strong> e <strong>fila "A seguir"</strong>: os títulos que você guardar (nome, endereço da página e capa).</li>
     <li><strong>Ajuste de imagem</strong> (brilho e contraste) que você escolher para cada série, filme ou para a TV ao vivo, e o nível do <strong>reforço de áudio</strong> da aba aberta.</li>
+    <li><strong>No Zxplay</strong> (somente se você ligar): o ponto em que você parou em cada filme e episódio (minuto, duração, nome e capa), a fila daquele navegador e a sua escolha de áudio. A entrada no Zxplay é feita por você, no próprio site; a extensão não lê nem guarda a sua senha de lá.</li>
     <li><strong>Sessão da conta</strong> (somente se você entrar): um código de acesso e o seu e-mail.</li>
     <li><strong>Controle pelo celular</strong> (somente com conta): um código aleatório que identifica este navegador e um para cada aba, para o celular mostrar "Chrome · Windows", "Edge · Windows" etc. e falar com a aba certa.</li>
     <li><strong>Assistir junto</strong> (somente se você usar): o nome que você escolheu para a sala e, enquanto a aba estiver aberta, o código da sala em que você está.</li>
@@ -49,23 +50,29 @@
   <h2>Dados enviados ao servidor do UniSkin</h2>
   <p>A extensão e o UniSkin Control se comunicam com o servidor do UniSkin (<code>uniskin-backend.desafiododeposito.com.br</code> e <code>control.uniskin.appsy.app.br</code>), mantido pelo desenvolvedor:</p>
   <ul>
-    <li><strong>Sempre</strong>: os nomes dos filmes e séries exibidos no site (por exemplo, "Sobrenatural Temp.3"), para o servidor buscar no TMDB as capas, imagens de fundo, nomes de episódios, elenco, classificação indicativa e trailer; o código no TMDB dos títulos que você assistiu por último, para avisar quando sai episódio novo e sugerir títulos parecidos ("Porque você assistiu"); o texto digitado na busca do site, para sugerir títulos mesmo com erro de digitação; e, na TV ao vivo, o <strong>nome do canal</strong> (por exemplo, "SporTV HD"), para mostrar a programação. Esses pedidos não levam seu e-mail nem identificam sua conta.</li>
+    <li><strong>Sempre</strong>: os nomes dos filmes e séries exibidos na UniTV e no Zxplay (por exemplo, "Sobrenatural Temp.3"), para o servidor buscar no TMDB as capas, imagens de fundo, nomes de episódios, elenco, classificação indicativa e trailer; o código no TMDB dos títulos que você assistiu por último, para avisar quando sai episódio novo e sugerir títulos parecidos ("Porque você assistiu"); o texto digitado na busca do site, para sugerir títulos mesmo com erro de digitação; e, na TV ao vivo, o <strong>nome do canal</strong> (por exemplo, "SporTV HD"), para mostrar a programação. Esses pedidos não levam seu e-mail nem identificam sua conta.</li>
     <li><strong>Só se você criar uma conta</strong>:
       <ul>
         <li><strong>E-mail</strong>, usado apenas para identificar a conta (não enviamos e-mails).</li>
         <li><strong>Senha</strong>: nunca é guardada como texto; o servidor guarda apenas um hash irreversível (scrypt com salt individual).</li>
         <li><strong>Progresso de reprodução</strong> (o mesmo descrito acima), para recuperar o "Continue assistindo" em outro computador e no celular.</li>
+        <li><strong>Progresso no Zxplay</strong> (se você usar): para cada filme ou série do Zxplay, o código do item no site, o nome, a capa e o minuto e a duração de cada episódio visto. O servidor do UniSkin liga o mesmo título nos dois sites (pelo código do TMDB ou pelo nome) e copia o ponto de um lado para o outro, para você continuar de onde parou em qualquer um dos dois.</li>
+        <li><strong>Playlists</strong> que você criar (nome e os títulos de cada uma: nome, endereço da página e capa).</li>
+        <li><strong>Match</strong> (no UniSkin Control): sozinho, os títulos que você marcar como "quero ver" vão para a Minha lista e para os curtidos, e os descartados ficam só no celular. Em dupla, a sala (código de 6 letras, os nomes de quem entrou e os votos) fica <strong>só na memória</strong> do servidor e some em até 3 horas; quando os dois querem o mesmo título, ele entra na Minha lista e nos curtidos das duas contas.</li>
         <li><strong>Marcações de abertura</strong> que você fizer no player (título, temporada, episódio e o início e o fim do trecho). Elas são combinadas com as de outros usuários, sem mostrar quem marcou, para exibir o botão "Pular abertura" para todos.</li>
         <li><strong>Minha lista</strong> (nome do título, endereço da página e capa), para aparecer igual em todos os seus aparelhos.</li>
         <li><strong>Perfil</strong> (se você preencher): o nome que aparece no app e nas salas e a foto, guardada como uma imagem pequena no servidor do UniSkin.</li>
         <li><strong>Gostos</strong>: os gêneros e os títulos que você escolher ao configurar a conta ou marcar com "Curtir" (nome, ano, capa e código do título no TMDB) e se o "Surpreenda-me" sorteia filmes, séries ou os dois.</li>
         <li><strong>Sugestões</strong>: as fileiras "Para você" e o "Surpreenda-me" do UniSkin Control são calculados <strong>no servidor do UniSkin</strong>, a partir dos seus gostos e do seu progresso (quanto tempo de cada título), junto com dados públicos dos títulos no TMDB (gêneros, elenco, direção). O resultado desse cálculo fica só na memória do servidor por alguns minutos e não é guardado nem compartilhado.</li>
+        <li><strong>Calendário de lançamentos</strong>: os títulos que você escolher <strong>acompanhar</strong> (código e nome do título no TMDB, capa e as suas preferências de aviso por título), as preferências gerais de aviso (antecedência e tipos de lançamento) e os <strong>avisos</strong> gerados para você (texto, data e se já foi lido; apagados depois de 180 dias). O modo "Para você" é calculado no servidor do UniSkin com os seus gostos, títulos acompanhados, o seu progresso e as recomendações públicas do TMDB; o resultado fica só na memória por alguns minutos. O seu "DNA cinematográfico" continua sendo calculado só no navegador e não é enviado. As datas vêm do TMDB e não dizem quando um título estará na UniTV.</li>
+        <li><strong>Cinemas</strong>: a cidade que você escolhe para ver filmes em cartaz e sessões fica só no seu aparelho. Para buscar as sessões, o servidor do UniSkin recebe só o código da cidade e consulta o Ingresso.com com esse código, sem nada que identifique você, e não guarda a cidade. Ao tocar num horário, a compra acontece no site do Ingresso.com, sob as regras dele.</li>
+        <li><strong>Notificações no celular</strong> (se você ligar no UniSkin Control): o endereço de entrega do serviço de notificações do seu navegador (Google, Apple, Mozilla ou Microsoft) e as chaves de criptografia dele, presos à sessão daquele aparelho. O conteúdo vai criptografado de ponta a ponta: o serviço de notificações só repassa, sem conseguir ler. Sair da conta ou desconectar o aparelho apaga essa inscrição.</li>
         <li><strong>Aparelhos conectados</strong>: para cada sessão, se é a extensão ou o controle, o navegador e o sistema informados pelo aparelho (por exemplo, "Chrome no Android"), quando entrou e quando foi usada por último. Serve para você ver e desconectar aparelhos em "Aparelhos conectados". A sessão da extensão vale 180 dias; a do controle, 30 dias desde o último uso.</li>
       </ul>
     </li>
     <li><strong>Só se você usar o controle pelo celular</strong> (precisa de conta):
       <ul>
-        <li>A aba da UniTV manda ao servidor <strong>o que está aberta</strong>: nome e capa do título ou do canal, episódio, minuto, se está tocando, volume, idioma, legenda, temporadas, fila "A seguir", as fileiras da tela inicial, os canais do ao vivo e os resultados das buscas pedidas pelo celular. O celular manda os comandos (tocar, pausar, trocar de episódio ou de canal, volume…).</li>
+        <li>A aba da UniTV (ou do Zxplay) manda ao servidor <strong>o que está aberta</strong>: nome e capa do título ou do canal, episódio, minuto, se está tocando, volume, idioma, legenda, temporadas, fila "A seguir", as fileiras da tela inicial, os canais do ao vivo e os resultados das buscas pedidas pelo celular. O celular manda os comandos (tocar, pausar, trocar de episódio ou de canal, volume…).</li>
         <li>Esses dados são entregues <strong>só aos aparelhos da mesma conta</strong>, ficam <strong>só na memória</strong> do servidor e não vão para o banco de dados. Somem quando a aba fecha ou o servidor reinicia.</li>
         <li>Para avisar no computador quando um celular novo conecta, o servidor lembra, só na memória, os códigos aleatórios dos últimos 50 aparelhos da conta.</li>
         <li>O celular só fala com abas da sua própria conta: ninguém de fora consegue ver ou comandar o seu computador.</li>
@@ -102,7 +109,7 @@
   <ul>
     <li>Não lê nem guarda dados de pagamento, telefone ou documentos.</li>
     <li>Não lê sua senha da UniTV nem de nenhum outro site; a senha que ela recebe é só a da conta do UniSkin, digitada no menu da extensão ou no UniSkin Control.</li>
-    <li>Não registra seu histórico de navegação e não roda em outros sites.</li>
+    <li>Não registra seu histórico de navegação e só roda na UniTV e, se você ligar, no Zxplay.</li>
     <li>Não grava nem envia o som ou a imagem dos vídeos.</li>
     <li>Não usa rastreadores, anúncios nem análise de uso.</li>
     <li>Não vende nem compartilha dados.</li>
@@ -110,7 +117,7 @@
 
   <h2>Seus direitos e como apagar os dados</h2>
   <ul>
-    <li><strong>Excluir a conta</strong>: no menu da extensão, clique em "Conta ✓" → "Excluir minha conta" e confirme com a senha. A conta, as sessões, o perfil (nome e foto), os gostos, todo o progresso, a Minha lista e as marcações de abertura guardados no servidor são apagados na hora, sem possibilidade de recuperação. O registro de segurança (inclusive o da própria exclusão) continua guardado, com o e-mail, até completar 180 dias, e então é apagado.</li>
+    <li><strong>Excluir a conta</strong>: no menu da extensão, clique em "Conta ✓" → "Excluir minha conta" e confirme com a senha. A conta, as sessões, o perfil (nome e foto), os gostos, todo o progresso (inclusive o do Zxplay), a Minha lista, as playlists, as marcações de abertura, os títulos acompanhados, os avisos, as preferências de aviso e as inscrições de notificação guardados no servidor são apagados na hora, sem possibilidade de recuperação. O registro de segurança (inclusive o da própria exclusão) continua guardado, com o e-mail, até completar 180 dias, e então é apagado.</li>
     <li><strong>Desconectar aparelhos</strong>: no UniSkin Control, menu → "Aparelhos conectados", desconecte um aparelho ou todos os outros. A troca de senha também desconecta todos os outros aparelhos na hora.</li>
     <li><strong>Sair da conta</strong>: encerra a sessão neste navegador ou celular; os dados da conta continuam no servidor até você excluí-la.</li>
     <li><strong>Dados do navegador</strong>: remover a extensão em <code>chrome://extensions</code> apaga tudo o que ela guardou no navegador. No celular, sair do UniSkin Control apaga a sessão guardada nele.</li>
