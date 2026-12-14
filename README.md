@@ -2,7 +2,7 @@
   <img src="assets/icone.png" alt="" width="96" height="96">
 </p>
 
-<h1 align="center">UniSkin</h1>
+<h1 align="center">Soflix</h1>
 
 <p align="center">
   <b>Seus sites de streaming num lugar só.</b><br>
@@ -16,13 +16,13 @@
 </p>
 
 <p align="center">
-  <img src="assets/telas/inicio.jpg" alt="Tela inicial da UniTV com o UniSkin: destaque em alta resolução e a fileira Continue assistindo" width="800">
+  <img src="assets/telas/inicio.jpg" alt="Tela inicial da UniTV com o Soflix: destaque em alta resolução e a fileira Continue assistindo" width="800">
 </p>
 
 ## O que ele faz
 
 **Agora também no Zxplay**
-- **Visual do UniSkin no Zxplay** (opcional; o Chrome pede permissão para o site): início com fileiras, detalhes com nota, elenco, trailer e "Você também pode gostar", player com reforço de áudio, velocidade e próximo episódio.
+- **Visual do Soflix no Zxplay** (opcional; o Chrome pede permissão para o site): início com fileiras, detalhes com nota, elenco, trailer e "Você também pode gostar", player com reforço de áudio, velocidade e próximo episódio.
 - **Onde parei sincronizado entre os sites:** viu metade de uma série na UniTV, abre o Zxplay e ela está no mesmo episódio e minuto, com os episódios já vistos marcados. Vale nos dois sentidos.
 - **Minha lista, curtidas e fila** iguais nos dois sites, e o celular controla o Zxplay também.
 
@@ -36,7 +36,7 @@
 - **Explorar** por gênero, época ou ator, e **busca que entende erros** de digitação.
 - **Página do título** com nota, classificação, elenco e trailer; **Minha lista**, fila "A seguir", **reforço de áudio** até 300% e ajuste de imagem.
 
-**No celular ([UniSkin Control](https://control.uniskin.appsy.app.br/), com conta)**
+**No celular ([Soflix Remote](https://control.uniskin.appsy.app.br/), com conta)**
 - Controle remoto completo: play, minutagem, episódios, volume, idioma, legenda e pular abertura.
 - Página do título com sinopse, elenco, trailer e **Curtir**; segure um episódio para marcar como assistido.
 - **Explorar** o catálogo inteiro da UniTV e o **Surpreenda-me**: o dado sorteia um título com a sua cara e diz por quê.
@@ -45,25 +45,25 @@
 - **Match** (sozinho ou em dupla), **universos** em ordem cronológica, **coleções**, **playlists**, **experiências** por clima e **calendário de lançamentos** com avisos.
 
 <p align="center">
-  <img src="assets/telas/cel-inicio.jpg" alt="UniSkin Control: início" width="180">
-  <img src="assets/telas/cel-controle.jpg" alt="UniSkin Control: controle" width="180">
-  <img src="assets/telas/cel-episodios.jpg" alt="UniSkin Control: episódios" width="180">
-  <img src="assets/telas/cel-grade.jpg" alt="UniSkin Control: programação" width="180">
+  <img src="assets/telas/cel-inicio.jpg" alt="Soflix Remote: início" width="180">
+  <img src="assets/telas/cel-controle.jpg" alt="Soflix Remote: controle" width="180">
+  <img src="assets/telas/cel-episodios.jpg" alt="Soflix Remote: episódios" width="180">
+  <img src="assets/telas/cel-grade.jpg" alt="Soflix Remote: programação" width="180">
 </p>
 
 ## Como usar
 
 1. Instale a extensão pela [Chrome Web Store](https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln). Funciona no Chrome e em navegadores baseados nele (Edge, Brave, Opera).
 2. Abra a UniTV Web (`uvweboficial.com`): ela já aparece de cara nova. Para o Zxplay, ligue "Visual no Zxplay" nos Ajustes da extensão.
-3. (Opcional) Crie uma conta pelo ícone do UniSkin para levar o progresso para outros aparelhos e usar o celular como controle em `control.uniskin.appsy.app.br`.
+3. (Opcional) Crie uma conta pelo ícone do Soflix para levar o progresso para outros aparelhos e usar o celular como controle em `control.uniskin.appsy.app.br`.
 
 ## Privacidade
 
-Sem anúncios, sem rastreadores e sem venda de dados. A extensão só roda na UniTV e, se você ligar, no Zxplay. Sem conta, quase tudo fica só no seu navegador; ao servidor do UniSkin vão apenas os nomes dos títulos e dos canais, para buscar capas e a programação. A conta é opcional e pode ser excluída a qualquer momento. Detalhes na [política de privacidade](https://z3ro-devolopers.github.io/UniSkin/loja/politica-de-privacidade.html).
+Sem anúncios, sem rastreadores e sem venda de dados. A extensão só roda na UniTV e, se você ligar, no Zxplay. Sem conta, quase tudo fica só no seu navegador; ao servidor do Soflix vão apenas os nomes dos títulos e dos canais, para buscar capas e a programação. A conta é opcional e pode ser excluída a qualquer momento. Detalhes na [política de privacidade](https://z3ro-devolopers.github.io/UniSkin/loja/politica-de-privacidade.html).
 
 ## Sobre este repositório
 
-Aqui fica o site do UniSkin, publicado pelo GitHub Pages:
+Aqui fica o site do Soflix, publicado pelo GitHub Pages:
 
 | Caminho | O que é |
 |---|---|
@@ -75,4 +75,4 @@ O código da extensão e do servidor não fica neste repositório. Dúvidas e su
 
 ---
 
-<sub>UniSkin é um projeto independente e não é feito, mantido nem endossado pela UniTV nem pelo Zxplay. UniTV e Zxplay são marcas de seus respectivos donos. Dados e imagens de filmes e séries: <a href="https://www.themoviedb.org/">TMDB</a>. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</sub>
+<sub>Soflix é um projeto independente e não é feito, mantido nem endossado pela UniTV nem pelo Zxplay. UniTV e Zxplay são marcas de seus respectivos donos. Dados e imagens de filmes e séries: <a href="https://www.themoviedb.org/">TMDB</a>. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</sub>

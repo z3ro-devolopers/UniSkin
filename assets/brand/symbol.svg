@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" role="img" aria-label="soflix">
+  
+  <g transform="scale(1)">
+    <circle r="39.5" fill="none" stroke="#FFF4EB" stroke-width="34"/>
+    <path fill="#FF7849" transform="scale(.77778)" d="M-10 -13C-10 -16 -8 -18 -5 -16L17 -3Q21 0 17 3L-5 16C-8 18 -10 16 -10 13Z"/>
+  </g>
+</svg>

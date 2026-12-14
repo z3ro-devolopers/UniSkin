@@ -1,0 +1,49 @@
+/* Soflix — design tokens (fonte única; as cópias na extensão, no app e no site saem daqui).
+   Conceito "Sunset Cinema": preto quente, coral do pôr do sol e as capas como protagonistas. */
+:root {
+  --sf-primary: #FF7849;
+  --sf-secondary: #FFB86B;
+  --sf-primary-hover: #FF936D;
+  --sf-primary-active: #E85D24;
+  --sf-primary-soft: rgba(255, 120, 73, 0.12);
+  --sf-peach: #FFAB76;
+
+  --sf-bg: #100D0B;
+  --sf-bg-secondary: #14100E;
+  --sf-surface: #1C1714;
+  --sf-surface-elevated: #241D19;
+  --sf-surface-hover: #30251F;
+  --sf-border: #352A24;
+  --sf-border-subtle: rgba(255, 255, 255, 0.06);
+
+  --sf-text: #FFF4EB;
+  --sf-text-secondary: #B5A49A;
+  --sf-text-muted: #99877C;
+  --sf-text-inverse: #14100E;
+
+  --sf-success: #22C55E;
+  --sf-warning: #F59E0B;
+  --sf-error: #EF4444;
+  --sf-info: #60A5FA;
+
+  --sf-gradient: linear-gradient(135deg, #FF7849 0%, #FFB86B 100%);
+
+  --sf-radius-xs: 6px;
+  --sf-radius-sm: 8px;
+  --sf-radius-md: 12px;
+  --sf-radius-lg: 16px;
+  --sf-radius-xl: 24px;
+  --sf-radius-full: 999px;
+
+  --sf-shadow: 0 8px 32px rgba(0, 0, 0, 0.32);
+  --sf-glow: 0 0 32px rgba(255, 120, 73, 0.16);
+
+  --sf-transition-fast: 150ms;
+  --sf-transition-normal: 250ms;
+  --sf-transition-slow: 400ms;
+  --sf-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --sf-font-logo: "Poppins", "Plus Jakarta Sans", system-ui, sans-serif;
+  --sf-font-display: "Plus Jakarta Sans", "Manrope", "Segoe UI", system-ui, sans-serif;
+  --sf-font-ui: "Manrope", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
