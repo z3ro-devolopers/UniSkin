@@ -10,597 +10,527 @@
 <meta property="og:description" content="Visual novo na UniTV e no Zxplay, onde parei sincronizado entre os dois, controle pelo celular, Assistir junto e muito mais.">
 <meta property="og:image" content="assets/telas/inicio.jpg">
 <link rel="icon" href="assets/icone.png">
+<link rel="preload" href="assets/brand/fonts/plus-jakarta-sans-latin-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/brand/fonts.css">
 <link rel="stylesheet" href="assets/brand/tokens.css">
 <style>
   :root {
     color-scheme: dark;
-    --bg: var(--sf-bg);
-    --surface: rgba(255,244,235,.035);
-    --surface-2: rgba(255,244,235,.06);
-    --line: rgba(255,244,235,.08);
-    --text: var(--sf-text);
-    --muted: var(--sf-text-secondary);
-    --accent: var(--sf-primary);
-    --accent-2: var(--sf-secondary);
-    --radius: 22px;
+    --line: rgba(255, 244, 235, .09);
+    --line-strong: var(--sf-border);
+    --pad: clamp(20px, 4vw, 40px);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 var(--sf-font-ui);
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    margin: 0; background: var(--sf-bg); color: var(--sf-text);
+    font: 400 17px/1.6 var(--sf-font-ui);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   img { max-width: 100%; height: auto; display: block; }
   a { color: inherit; }
-  .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
+  ::selection { background: var(--sf-primary); color: var(--sf-text-inverse); }
+  :focus-visible { outline: 2px solid var(--sf-primary); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1200px, 100% - var(--pad) * 2); margin: 0 auto; }
+  .skip { position: absolute; left: -9999px; top: 8px; }
+  .skip:focus { left: 8px; z-index: 99; background: var(--sf-surface-elevated); padding: 8px 12px; border-radius: 8px; }
 
-  /* fundo: brilhos e grade sutil */
-  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .bg::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 75%);
-  }
-  .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: .55; }
-  .orb.a { width: 620px; height: 620px; left: 50%; top: -320px; transform: translateX(-50%); background: radial-gradient(circle, #ff7849, transparent 70%); }
-  .orb.b { width: 420px; height: 420px; right: -160px; top: 420px; background: radial-gradient(circle, #ffb86b, transparent 70%); opacity: .22; }
-  .orb.c { width: 480px; height: 480px; left: -220px; top: 1100px; background: radial-gradient(circle, #7b1fa2, transparent 70%); opacity: .18; }
+  h1, h2, h3 { font-family: var(--sf-font-display); margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  .hl { color: var(--sf-primary); }
 
-  /* navegação */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    background: rgba(16, 13, 11,.6); border-bottom: 1px solid var(--line);
-  }
-  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  .nav nav { display: flex; gap: 22px; margin-left: auto; }
-  .nav nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .15s; }
-  .nav nav a:hover { color: #fff; }
+  /* ---------- botões ---------- */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    height: 48px; padding: 0 22px; border-radius: 14px; border: 0;
-    font: 600 15px/1 inherit; text-decoration: none; cursor: pointer; white-space: nowrap;
-    transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 50px; padding: 0 22px; border-radius: var(--sf-radius-md);
+    font: 700 16px/1 var(--sf-font-ui); text-decoration: none; white-space: nowrap;
+    transition: background var(--sf-transition-fast), transform 180ms var(--sf-easing);
   }
+  .btn:active { transform: scale(.98); }
   .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 30px -8px rgba(255, 120, 73,.7), inset 0 1px 0 rgba(255,255,255,.25); }
-  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(255, 120, 73,.85), inset 0 1px 0 rgba(255,255,255,.25); }
-  .btn.ghost { background: var(--surface-2); color: #fff; border: 1px solid var(--line); }
-  .btn.ghost:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
-  .btn.small { height: 38px; padding: 0 16px; font-size: 14px; border-radius: 11px; }
-  .btn[aria-disabled="true"] { cursor: default; }
-  .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .btn-primary { background: var(--sf-primary); color: var(--sf-text-inverse); }
+  .btn-primary:hover { background: var(--sf-primary-hover); }
+  .btn-primary:active { background: var(--sf-primary-active); }
+  .btn-dark { background: var(--sf-text-inverse); color: var(--sf-text); }
+  .btn-dark:hover { background: #2a211c; }
+  .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+  .link-arrow { color: var(--sf-text-secondary); font-weight: 600; text-decoration: none; }
+  .link-arrow:hover { color: var(--sf-primary); }
 
-  /* destaque principal */
-  .hero { padding: 96px 0 40px; text-align: center; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 14px 6px 8px; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--line);
-    font-size: 13px; color: #e0d2c7;
+  /* ---------- topo ---------- */
+  .top { position: sticky; top: 0; z-index: 40; background: rgba(16, 13, 11, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color var(--sf-transition-normal); }
+  .top.scrolled { border-bottom-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 32px; height: 68px; }
+  .top .logo img { height: 26px; width: auto; }
+  .top nav { display: flex; gap: 26px; margin-left: auto; }
+  .top nav a { color: var(--sf-text-secondary); text-decoration: none; font-size: 15px; font-weight: 600; }
+  .top nav a:hover { color: var(--sf-primary); }
+
+  /* ---------- abertura ---------- */
+  .hero { padding: clamp(48px, 7vw, 88px) 0 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 72px); align-items: center; }
+  .kicker { font-size: 14px; font-weight: 700; color: var(--sf-primary); }
+  .hero h1 {
+    margin-top: 16px;
+    font-size: clamp(42px, 5.4vw, 72px); font-weight: 800; line-height: .98; letter-spacing: -.04em;
   }
-  .pill b { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #14100e; font-size: 11px; letter-spacing: .04em; }
-  h1 {
-    margin: 26px auto 18px; max-width: 900px;
-    font-size: clamp(40px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800;
-  }
-  .grad { background: linear-gradient(100deg, #fff 10%, #ffb4a8 45%, #ffb86b 70%, #ff7849); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { margin: 0 auto; max-width: 640px; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
-  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
-  .note { margin-top: 14px; font-size: 13px; color: #99877c; }
+  /* o ponto final vira o marcador redondo da marca (o pingo do "i") */
+  .dot { display: inline-block; width: .17em; height: .17em; margin-left: .04em; border-radius: 50%; background: var(--sf-primary); vertical-align: baseline; }
+  .hero .lead { margin-top: 22px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.55; color: var(--sf-text-secondary); max-width: 460px; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
+  .fine { margin-top: 16px; font-size: 14px; color: var(--sf-text-muted); }
 
-  /* moldura de navegador */
-  .frame-wrap { position: relative; margin: 64px auto 0; max-width: 1100px; perspective: 1800px; }
-  .frame-wrap::before {
-    content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1;
-    background: radial-gradient(closest-side, rgba(255, 120, 73,.55), transparent); filter: blur(60px);
-  }
-  .frame {
-    border-radius: 18px; overflow: hidden; background: #100d0b;
-    border: 1px solid rgba(255,255,255,.12);
-    box-shadow: 0 50px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.5);
-    transform: rotateX(8deg) scale(.98); transform-origin: 50% 0;
-    transition: transform 1s cubic-bezier(.2,.8,.2,1);
-  }
-  .frame.flat { transform: none; }
-  .chrome-bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #1c1714; border-bottom: 1px solid var(--line); }
-  .chrome-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3e4a; }
-  .chrome-bar i:nth-child(1) { background: #ff5f57; } .chrome-bar i:nth-child(2) { background: #febc2e; } .chrome-bar i:nth-child(3) { background: #28c840; }
-  .chrome-bar span { margin-left: 14px; flex: 1; max-width: 420px; height: 22px; border-radius: 7px; background: #100d0b; color: #99877c; font-size: 12px; display: flex; align-items: center; padding: 0 10px; }
+  /* captura do computador + o celular por cima */
+  .hero-art { position: relative; padding: 0 0 40px; }
+  .hero-art .desk { width: 88%; border-radius: var(--sf-radius-lg); overflow: hidden; border: 1px solid var(--line-strong); background: var(--sf-surface); aspect-ratio: 16 / 10; }
+  .hero-art .desk img { width: 100%; height: 100%; object-fit: cover; object-position: 0 30%; }
+  .hero-art .phone { position: absolute; right: 0; bottom: 0; width: 34%; }
 
-  /* faixa de números */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 96px 0 0; border-radius: var(--radius); overflow: hidden; background: var(--line); border: 1px solid var(--line); }
-  .stats div { padding: 26px 20px; background: #100d0b; text-align: center; }
-  .stats b { display: block; font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.03em; }
-  .stats span { font-size: 13px; color: var(--muted); }
+  .phone { padding: 8px; border-radius: 36px; background: #0b0908; box-shadow: 0 0 0 1px var(--line-strong), 0 30px 60px -16px rgba(0, 0, 0, .8); }
+  .phone .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 28px; overflow: hidden; background: var(--sf-bg); }
+  .phone .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  /* seções */
-  section.block { padding: 120px 0 0; }
-  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
-  h2 { margin: 10px 0 14px; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.03em; }
-  .sub { margin: 0; max-width: 620px; color: var(--muted); font-size: 18px; }
-  .center { text-align: center; } .center .sub { margin: 0 auto; }
+  /* ---------- seções ---------- */
+  section { padding: clamp(80px, 10vw, 128px) 0 0; }
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; margin-bottom: clamp(32px, 4vw, 48px); }
+  .head .kicker { grid-column: 1 / -1; margin-bottom: -8px; }
+  h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+  .head p { color: var(--sf-text-secondary); max-width: 480px; }
 
-  /* bento */
-  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 48px; }
-  .card {
-    position: relative; overflow: hidden;
-    padding: 26px; border-radius: var(--radius);
-    background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
-    border: 1px solid var(--line);
-    transition: border-color .25s ease, transform .25s ease;
-  }
-  .card:hover { border-color: rgba(255,90,61,.35); transform: translateY(-3px); }
-  .card::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(255,90,61,.12), transparent 60%);
-  }
-  .card:hover::after { opacity: 1; }
-  .card.w2 { grid-column: span 2; } .card.w3 { grid-column: span 3; } .card.w4 { grid-column: span 4; } .card.w6 { grid-column: span 6; }
-  .card .points { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
-  .card .points li { position: relative; padding-left: 18px; color: inherit; opacity: .85; font-size: 14px; }
-  .card .points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #ff7849; }
-  .icon {
-    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
-    background: linear-gradient(135deg, rgba(255, 120, 73,.25), rgba(255,90,61,.08)); border: 1px solid rgba(255,90,61,.3);
-  }
-  .icon svg { width: 22px; height: 22px; fill: #ffab76; }
-  .card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.01em; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card .peek { margin: 22px -26px -26px; border-top: 1px solid var(--line); }
-  .card .peek img { width: 100%; height: 220px; object-fit: cover; object-position: top left; }
-  .tag { display: inline-block; margin-top: 14px; padding: 3px 10px; border-radius: 999px; font-size: 12px; color: #ffb4a8; background: rgba(255, 120, 73,.12); border: 1px solid rgba(255, 120, 73,.3); }
+  /* ---------- lista de "episódios" ---------- */
+  .eps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .ep { display: grid; grid-template-columns: 48px minmax(0, 260px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px 12px; border-bottom: 1px solid var(--line); border-radius: 4px; transition: background var(--sf-transition-fast); }
+  .ep:hover { background: rgba(255, 120, 73, .05); }
+  .ep-n { font: 800 30px/1 var(--sf-font-display); color: var(--sf-primary); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .ep-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: var(--sf-radius-md); overflow: hidden; background: var(--sf-surface); border: 1px solid var(--line); }
+  .ep-thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); transform-origin: var(--x, 50%) var(--y, 50%); }
+  .ep-thumb::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: var(--w, 0); background: var(--sf-primary); }
+  .ep-body h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+  .ep-body p { margin-top: 6px; color: var(--sf-text-secondary); max-width: 560px; }
 
-  /* galeria */
-  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 40px 0 26px; }
-  .tabs button {
-    height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--muted); font: 600 14px inherit; cursor: pointer;
-    transition: background .2s, color .2s, border-color .2s;
-  }
-  .tabs button:hover { color: #fff; }
-  .tabs button[aria-selected="true"] { background: #fff; color: #100d0b; border-color: #fff; }
-  .gallery .frame { transform: none; }
-  .gallery figure { margin: 0; }
-  .gallery figcaption { margin-top: 18px; text-align: center; color: var(--muted); }
-  .gallery img { transition: opacity .35s ease; }
-
-  /* privacidade */
-  .privacy { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 48px; }
-  .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .list li { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
-  .list li svg { width: 22px; height: 22px; flex: none; fill: #54d68f; margin-top: 2px; }
-  .list b { display: block; } .list span { color: var(--muted); font-size: 14.5px; }
-
-  /* perguntas */
-  .faq { max-width: 820px; margin: 48px auto 0; display: grid; gap: 10px; }
-  details { border-radius: 16px; background: var(--surface); border: 1px solid var(--line); transition: background .2s; }
-  details[open] { background: var(--surface-2); }
-  summary { list-style: none; cursor: pointer; padding: 20px 22px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--muted); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
-
-  /* chamada final */
-  .final {
-    margin: 120px 0 0; padding: 64px 32px; text-align: center; border-radius: 28px; position: relative; overflow: hidden;
-    background: radial-gradient(120% 140% at 50% 0%, rgba(255, 120, 73,.35), rgba(255, 120, 73,.05) 55%, transparent), #100d0b;
-    border: 1px solid rgba(255,90,61,.25);
-  }
-  .final h2 { margin-top: 0; }
-
-  footer { padding: 56px 0 48px; color: #99877c; font-size: 13.5px; text-align: center; }
-  footer a { color: var(--muted); }
-  footer .links { display: flex; justify-content: center; gap: 22px; margin-bottom: 18px; }
-
-  /* celular do cartão "Controle pelo celular": passa pelas telas sozinho */
-  .phone-peek { padding: 34px 26px 38px; overflow: hidden; background: radial-gradient(60% 90% at 70% 100%, rgba(255, 120, 73,.20), transparent 70%); }
-  .phone-show { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; max-width: 900px; margin: 0 auto; }
-  .ps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .ps-list button { position: relative; display: block; width: 100%; text-align: left; padding: 12px 16px 14px; border-radius: 14px; border: 1px solid transparent; background: none; color: var(--muted); font: inherit; cursor: pointer; overflow: hidden; transition: background .3s, color .3s, border-color .3s; }
-  .ps-list button:hover { color: var(--text); background: var(--surface); }
-  .ps-list b { display: block; font-size: 16px; color: inherit; }
-  .ps-list span { display: block; font-size: 13.5px; margin-top: 2px; }
-  .ps-list button[aria-current="true"] { color: var(--text); background: var(--surface-2); border-color: var(--line); }
-  .ps-list button[aria-current="true"] b { color: #fff; }
-  .ps-bar { position: absolute; left: 16px; right: 16px; bottom: 6px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; opacity: 0; }
-  .ps-bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  /* ---------- celular ---------- */
+  .band { background: var(--sf-bg-secondary); border-block: 1px solid var(--line); margin-top: clamp(80px, 10vw, 128px); padding: clamp(64px, 8vw, 96px) 0; position: relative; overflow: hidden; }
+  .band::before { content: ""; position: absolute; right: -10%; top: 50%; width: 640px; height: 640px; transform: translateY(-50%); border-radius: 50%; background: var(--sf-primary); opacity: .07; }
+  .remote { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(40px, 7vw, 96px); align-items: center; }
+  .remote h2 { margin-top: 14px; }
+  .remote .intro { margin-top: 16px; color: var(--sf-text-secondary); max-width: 480px; }
+  .remote .intro a { color: var(--sf-primary); text-decoration: none; font-weight: 700; }
+  .ps-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; max-width: 480px; }
+  .ps-list button { position: relative; display: grid; width: 100%; padding: 13px 0 15px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--sf-text-muted); font: inherit; cursor: pointer; }
+  .ps-list b { font: 700 17px/1.3 var(--sf-font-display); color: inherit; transition: color var(--sf-transition-fast); }
+  .ps-list span { font-size: 15px; line-height: 1.5; max-height: 0; overflow: hidden; opacity: 0; transition: max-height var(--sf-transition-normal) var(--sf-easing), opacity var(--sf-transition-normal); }
+  .ps-list button:hover b { color: var(--sf-text); }
+  .ps-list button[aria-current="true"] b { color: var(--sf-primary); }
+  .ps-list button[aria-current="true"] span { max-height: 48px; opacity: 1; margin-top: 3px; color: var(--sf-text-secondary); }
+  .ps-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; opacity: 0; }
+  .ps-bar::after { content: ""; position: absolute; inset: 0; background: var(--sf-primary); transform: scaleX(0); transform-origin: left; }
   .ps-list button[aria-current="true"] .ps-bar { opacity: 1; }
-  .phone-show.playing .ps-list button[aria-current="true"] .ps-bar::after { animation: psFill var(--ps-dur, 3600ms) linear forwards; }
+  .playing .ps-list button[aria-current="true"] .ps-bar::after { animation: psFill var(--ps-dur, 4000ms) linear forwards; }
   @keyframes psFill { to { transform: scaleX(1); } }
-  .ps-phone { width: 236px; aspect-ratio: 387 / 837; padding: 9px; border-radius: 40px; background: #1c1714; box-shadow: 0 0 0 2px #352a24, 0 30px 70px rgba(0,0,0,.6), 0 0 90px rgba(255, 120, 73,.18); }
-  .ps-screen { position: relative; height: 100%; border-radius: 31px; overflow: hidden; background: #100d0b; }
-  .card .peek .ps-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; transform: translateX(14%) scale(.98); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .card .peek .ps-screen img.on { opacity: 1; transform: none; }
-  .card .peek .ps-screen img.out { opacity: 0; transform: translateX(-14%) scale(.98); }
-  @media (max-width: 900px) {
-    .phone-show { grid-template-columns: 1fr; justify-items: center; gap: 22px; }
-    .ps-list { grid-auto-flow: column; grid-auto-columns: auto; overflow-x: auto; max-width: 100%; padding: 0 0 4px; scrollbar-width: none; }
-    .ps-list span { display: none; }
-    .ps-list button { padding: 9px 14px 12px; white-space: nowrap; }
-    .ps-bar { left: 12px; right: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card .peek .ps-screen img, .card .peek .ps-screen img.out { transform: none; transition: opacity .2s; }
-    .phone-show.playing .ps-list button[aria-current="true"] .ps-bar::after { animation: none; transform: scaleX(1); }
-  }
+  .remote .phone { width: 290px; padding: 10px; border-radius: 44px; }
+  .remote .phone .screen { border-radius: 34px; }
+  .remote .phone .screen img { opacity: 0; transition: opacity 450ms ease; }
+  .remote .phone .screen img.on { opacity: 1; }
 
-  /* entrada ao rolar */
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
+  /* ---------- assistir junto ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .split .copy > p { margin-top: 16px; color: var(--sf-text-secondary); }
+  .facts { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .facts li { position: relative; padding: 12px 0 12px 22px; border-bottom: 1px solid var(--line); color: var(--sf-text-secondary); font-size: 16px; }
+  .facts li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--sf-primary); }
+  .badge { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 4px 8px; border-radius: var(--sf-radius-xs); background: var(--sf-primary-soft); border: 1px solid rgba(255, 120, 73, .35); font: 700 12px/1 var(--sf-font-ui); letter-spacing: .04em; color: var(--sf-primary); }
+  .shot { margin: 0; }
+  .frame { border-radius: var(--sf-radius-lg); overflow: hidden; border: 1px solid var(--line-strong); background: var(--sf-surface); }
+  .frame img { width: 100%; }
+
+  /* ---------- zxplay: dois sites, o mesmo minuto ---------- */
+  .sync { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  .sync .copy p { margin-top: 16px; color: var(--sf-text-secondary); }
+  .sync-card { padding: clamp(24px, 3vw, 36px); border-radius: var(--sf-radius-xl); background: var(--sf-surface); border: 1px solid var(--line-strong); }
+  .sync-title { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--sf-text-muted); }
+  .sync-title b { color: var(--sf-text); font: 700 20px/1.2 var(--sf-font-display); letter-spacing: -.01em; }
+  .site { margin-top: 26px; }
+  .site-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+  .site-row span:last-child { color: var(--sf-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; }
+  .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .track { position: relative; height: 4px; border-radius: 4px; background: rgba(255, 244, 235, .16); }
+  .track .fill { position: absolute; inset: 0 auto 0 0; width: var(--p, 57%); border-radius: inherit; background: var(--sf-primary); }
+  .track .knob { position: absolute; top: 50%; left: var(--p, 57%); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--sf-primary); box-shadow: 0 0 0 5px rgba(255, 120, 73, .18); }
+  .sync-note { margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line-strong); font-size: 14px; color: var(--sf-text-muted); }
+
+  /* ---------- e mais ---------- */
+  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; border-top: 1px solid var(--line); }
+  .more div { padding: 20px 0 22px; border-bottom: 1px solid var(--line); }
+  .more h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .more h3::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 10px 2px 0; border-radius: 50%; background: var(--sf-primary); }
+  .more p { margin-top: 4px; font-size: 15px; color: var(--sf-text-secondary); }
+
+  /* ---------- privacidade ---------- */
+  .ptable { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .ptable th { text-align: left; padding: 0 20px 14px 0; font: 700 13px/1 var(--sf-font-ui); color: var(--sf-primary); border-bottom: 1px solid var(--line-strong); }
+  .ptable td { padding: 16px 20px 16px 0; vertical-align: top; border-bottom: 1px solid var(--line); color: var(--sf-text-secondary); }
+  .ptable td:first-child { color: var(--sf-text); font-weight: 600; width: 26%; }
+  .ptable td:nth-child(2) { width: 32%; color: var(--sf-peach); }
+  .ptable td:last-child { padding-right: 0; }
+  .pnote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 24px; color: var(--sf-text-secondary); }
+  .pnote a { color: var(--sf-primary); font-weight: 700; text-decoration: none; }
+  .pnote a:hover { text-decoration: underline; }
+
+  /* ---------- perguntas ---------- */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 72px); }
+  .faq-grid .head-side h2 { margin-top: 14px; }
+  .faq-grid .head-side p { margin-top: 14px; color: var(--sf-text-secondary); }
+  .faq-grid .head-side a { color: var(--sf-primary); font-weight: 700; text-decoration: none; }
+  .faq { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 20px 0; list-style: none; cursor: pointer; font: 700 17px/1.35 var(--sf-font-display); letter-spacing: -.01em; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid var(--sf-primary); border-bottom: 2px solid var(--sf-primary); transform: translateY(-3px) rotate(45deg); transition: transform var(--sf-transition-normal) var(--sf-easing); }
+  details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  summary:hover, details[open] summary { color: var(--sf-primary); }
+  details p { padding: 0 0 22px; color: var(--sf-text-secondary); max-width: 640px; }
+
+  /* ---------- fim: o bloco coral ---------- */
+  .end { margin-top: clamp(88px, 11vw, 140px); }
+  .end-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px 48px; padding: clamp(32px, 5vw, 56px); border-radius: var(--sf-radius-xl); background: var(--sf-primary); color: var(--sf-text-inverse); }
+  .end-box h2 { font-size: clamp(34px, 4.4vw, 56px); }
+  .end-box p { margin-top: 10px; font-size: 18px; font-weight: 500; max-width: 520px; }
+
+  footer { margin-top: clamp(56px, 7vw, 88px); border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 14px; color: var(--sf-text-muted); }
+  footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 20px 48px; }
+  footer .links { display: flex; flex-direction: column; gap: 8px; }
+  footer a { color: var(--sf-text-secondary); text-decoration: none; }
+  footer a:hover { color: var(--sf-primary); }
+  footer p + p { margin-top: 8px; }
+  footer .legal a { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- telas menores ---------- */
+  @media (max-width: 960px) {
+    .top nav { display: none; }
+    .top .btn { margin-left: auto; }
+    .hero-grid, .head, .split, .sync, .faq-grid { grid-template-columns: 1fr; }
+    .head { gap: 14px; }
+    .hero-art .desk { margin-top: 30%; } /* o celular é mais alto que o print: abre espaço em cima */
+    .remote { grid-template-columns: 1fr; justify-items: center; }
+    .remote > div:first-child { justify-self: stretch; }
+    .more { grid-template-columns: 1fr 1fr; }
+    .ep { grid-template-columns: 40px minmax(0, 200px) minmax(0, 1fr); gap: 20px; }
+    .end-box { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero-art { padding-bottom: 28px; }
+    .hero-art .desk { width: 84%; }
+    .hero-art .phone { width: 38%; padding: 5px; border-radius: 22px; }
+    .hero-art .phone .screen { border-radius: 17px; }
+    .ep { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
+    .ep-n { display: none; }
+    .ep-body h3::before { content: attr(data-n) "  "; color: var(--sf-primary); }
+    .more { grid-template-columns: 1fr; }
+    .remote .phone { width: 250px; }
+    .ptable thead { display: none; }
+    .ptable, .ptable tbody, .ptable tr, .ptable td { display: block; width: auto !important; }
+    .ptable tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .ptable td { padding: 2px 0; border: 0; }
+    .ptable td:nth-child(2) { font-size: 14px; }
+    .end-box .btn { justify-self: start; }
+    footer .wrap { grid-template-columns: 1fr; }
+    footer .links { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .frame { transform: none; transition: none; }
-    .card, .btn { transition: none; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .playing .ps-list button[aria-current="true"] .ps-bar::after { transform: scaleX(1); }
   }
-
-  @media (max-width: 900px) {
-    .nav nav { display: none; }
-    .nav .btn { margin-left: auto; }
-    .bento { grid-template-columns: 1fr 1fr; }
-    .card.w2, .card.w3, .card.w4, .card.w6 { grid-column: span 2; }
-    .card.half { grid-column: span 1; }
-    .stats { grid-template-columns: 1fr 1fr; }
-    .privacy { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .bento { grid-template-columns: 1fr; }
-    .card.w2, .card.w3, .card.w4, .card.w6, .card.half { grid-column: auto; }
-    .card .points { grid-template-columns: 1fr; }
-    .hero { padding-top: 64px; }
-    .chrome-bar span { display: none; }
-  }
-  /* Soflix */
-  h1, h2, h3 { font-family: var(--sf-font-display); letter-spacing: -0.02em; }
-  .brand .wordmark { height: 26px; width: auto; display: block; }
-  .btn.primary { color: var(--sf-text-inverse); }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="nav">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#"><img class="wordmark" src="assets/brand/logo.svg" alt="soflix"></a>
+    <a class="logo" href="#" aria-label="Soflix, início"><img src="assets/brand/logo.svg" alt="soflix" width="78" height="26"></a>
     <nav aria-label="Seções">
-      <a href="#recursos">Recursos</a>
-      <a href="#telas">Telas</a>
+      <a href="#o-que-muda">O que muda</a>
+      <a href="#celular">Celular</a>
+      <a href="#junto">Assistir junto</a>
       <a href="#privacidade">Privacidade</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn primary small store-link" href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" target="_blank" rel="noopener">Instalar</a>
+    <a class="btn btn-primary btn-sm store-link" href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" target="_blank" rel="noopener">Instalar</a>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <span class="pill reveal"><b>NOVO</b> Versão 1.23 · agora também no Zxplay, com o onde parei sincronizado entre os dois</span>
-    <h1 class="reveal">Seu sofá. <span class="grad">Seu universo.</span></h1>
-    <p class="lead reveal">Começou na UniTV e agora vai além: visual novo, continue de onde parou em qualquer site, pule a abertura, comande pelo celular e assista junto com os amigos. Tudo grátis, direto nos sites que você já usa.</p>
-    <div class="cta reveal" id="instalar">
-      <a class="btn primary store-link" href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 5l4.33 7.5A4.5 4.5 0 0 1 12 7.5h8.66A10 10 0 0 0 12 2zm-9.4 6.3A10 10 0 0 0 10.6 21.9l4.33-7.5a4.5 4.5 0 0 1-7.47-.6L2.6 8.3zM21.4 9H12.75a4.5 4.5 0 0 1 2.95 6.3L11.37 22A10 10 0 0 0 21.4 9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-        <span class="store-text">Adicionar ao Chrome — é grátis</span>
-      </a>
-      <a class="btn ghost" href="#recursos">Ver os recursos</a>
-    </div>
-    <p class="note reveal">Grátis na Chrome Web Store · Sem anúncios · Conta opcional</p>
-
-    <div class="frame-wrap reveal">
-      <div class="frame" id="heroFrame">
-        <div class="chrome-bar"><i></i><i></i><i></i><span>uvweboficial.com</span></div>
-        <img src="assets/telas/inicio.jpg" alt="Tela inicial da UniTV com o Soflix: destaque em alta resolução e a fileira Continue assistindo" width="1568" height="731">
-      </div>
-    </div>
-
-    <div class="stats reveal">
-      <div><b>2</b><span>sites: UniTV e Zxplay</span></div>
-      <div><b>0</b><span>anúncios ou rastreadores</span></div>
-      <div><b>1 clique</b><span>para pular a abertura</span></div>
-      <div><b>100%</b><span>em português</span></div>
-    </div>
-  </section>
-
-  <section class="block wrap" id="recursos">
-    <div class="center reveal">
-      <span class="eyebrow">Recursos</span>
-      <h2>Tudo o que faltava<br>para assistir em paz</h2>
-      <p class="sub">O Soflix acrescenta funções de serviço de streaming de verdade à UniTV e ao Zxplay.</p>
-    </div>
-
-    <div class="bento">
-      <article class="card w6 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14zm-5 3.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/></svg></div>
-        <h3>Controle pelo celular</h3>
-        <p>Abra o Soflix Remote no celular, entre com a mesma conta e comande a UniTV ou o Zxplay do computador, sem levantar do sofá.</p>
-        <ul class="points">
-          <li>Play, pausa, minutagem, episódios, temporadas e pular abertura</li>
-          <li>Volume, tela cheia, idioma, legenda, imagem e reforço de áudio</li>
-          <li>Continue assistindo com capas, busca na UniTV e fila "A seguir"</li>
-          <li>Escolha o navegador (Chrome, Edge…) e veja os aparelhos conectados</li>
-          <li>Página do título com sinopse, elenco e trailer; segure um episódio para marcar como assistido</li>
-          <li>Explorar o catálogo inteiro da UniTV e o Surpreenda-me, mesmo com o computador desligado</li>
-        </ul>
-        <span class="tag">NOVO</span>
-        <div class="peek phone-peek">
-          <div class="phone-show" id="phoneShow">
-            <ol class="ps-list" aria-label="Telas do Soflix Remote">
-            <li><button type="button" data-i="0" aria-current="true"><b>Início</b><span>Continue assistindo com capas e busca na UniTV do computador</span><i class="ps-bar"></i></button></li>
-            <li><button type="button" data-i="1"><b>Controle</b><span>Play, minutagem, volume, reforço de áudio, idioma e legenda</span><i class="ps-bar"></i></button></li>
-            <li><button type="button" data-i="2"><b>Episódios</b><span>Temporadas, dublado ou original, assistidos marcados e fila</span><i class="ps-bar"></i></button></li>
-            <li><button type="button" data-i="3"><b>TV ao vivo</b><span>Canal tocando, agora e a seguir, CH e teclado numérico</span><i class="ps-bar"></i></button></li>
-            <li><button type="button" data-i="4"><b>Programação</b><span>A grade do dia de cada canal, com o que está passando agora</span><i class="ps-bar"></i></button></li>
-            </ol>
-            <div class="ps-phone" aria-live="polite">
-              <div class="ps-screen">
-              <img src="assets/telas/cel-inicio.jpg" alt="Soflix Remote no celular: início" width="387" height="837" class="on">
-              <img src="assets/telas/cel-controle.jpg" alt="Soflix Remote no celular: controle" width="387" height="837" loading="lazy">
-              <img src="assets/telas/cel-episodios.jpg" alt="Soflix Remote no celular: episódios" width="387" height="837" loading="lazy">
-              <img src="assets/telas/cel-live.jpg" alt="Soflix Remote no celular: tv ao vivo" width="387" height="837" loading="lazy">
-              <img src="assets/telas/cel-grade.jpg" alt="Soflix Remote no celular: programação" width="387" height="837" loading="lazy">
-              </div>
-            </div>
-          </div>
+<main id="conteudo">
+  <!-- abertura -->
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Extensão grátis para Chrome</p>
+        <h1>Seu sofá<span class="dot" aria-hidden="true"></span><br>Seu universo<span class="dot" aria-hidden="true"></span></h1>
+        <p class="lead">A UniTV e o Zxplay com cara nova, onde parei, pular abertura, controle pelo celular e assistir junto.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary store-link" href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 5l4.33 7.5A4.5 4.5 0 0 1 12 7.5h8.66A10 10 0 0 0 12 2zm-9.4 6.3A10 10 0 0 0 10.6 21.9l4.33-7.5a4.5 4.5 0 0 1-7.47-.6L2.6 8.3zM21.4 9H12.75a4.5 4.5 0 0 1 2.95 6.3L11.37 22A10 10 0 0 0 21.4 9zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+            Adicionar ao Chrome
+          </a>
+          <a class="link-arrow" href="#o-que-muda">Ver o que muda ↓</a>
         </div>
-      </article>
-      <article class="card w4 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 6h-7.6l3.3-3.3-.7-.7L12 5.6 8 2l-.7.7L10.6 6H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 14H3V8h18v12zM9 10v8l7-4-7-4z"/></svg></div>
-        <h3>TV ao vivo com programação</h3>
-        <p>O que está passando agora, o que vem a seguir e a grade do dia de cada canal, no computador e no celular. No lugar do "No Data" da UniTV.</p>
-        <span class="tag">NOVO</span>
-        <div class="peek"><img src="assets/telas/aovivo.jpg" alt="TV ao vivo com a grade de programação do canal aberta ao lado do player" loading="lazy"></div>
-      </article>
-      <article class="card w2 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12.9 15.1l-2.5-2.5.03-.03A17.5 17.5 0 0 0 14.1 6H17V4h-7V2H8v2H1v2h11.2A15.8 15.8 0 0 1 9 11.4 15.6 15.6 0 0 1 6.7 8H4.7a17.6 17.6 0 0 0 3 4.6l-5.1 5L4 19l5-5 3.1 3.1.8-2zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2l-4.5-12zm-2.6 7l1.6-4.3 1.6 4.3h-3.2z"/></svg></div>
-        <h3>Dublado ou original</h3>
-        <p>Temporadas sem repetição e seletor de áudio. A troca volta no mesmo minuto, em tela cheia.</p>
-        <span class="tag">NOVO</span>
-      </article>
-      <article class="card w6 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05C16.19 13.89 17 15.02 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
-        <h3>Assistir junto</h3>
-        <p>Crie uma sala e mande o link ou o código: play, pausa, avanço e troca de episódio ficam iguais para todo mundo, cada um na própria conta da UniTV.</p>
-        <ul class="points">
-          <li>Chat da sala, também sobre o vídeo, no modo stream</li>
-          <li>Fila: temporada inteira, episódios escolhidos ou vários filmes</li>
-          <li>O anfitrião decide quem controla o vídeo, o chat e a fila</li>
-          <li>Sincronia fina: as telas ficam a frações de segundo uma da outra</li>
-        </ul>
-        <span class="tag">BETA</span>
-        <div class="peek"><img src="assets/telas/junto.jpg" alt="Painel Assistir junto com a fila de reprodução aberta ao lado do player" loading="lazy"></div>
-      </article>
-      <article class="card w4 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></div>
-        <h3>Continue de onde parou</h3>
-        <p>Episódio e minuto de cada série e filme ficam guardados. Recarregou a página? Volta no mesmo ponto. Com a conta, segue até em outro computador.</p>
-        <div class="peek"><img src="assets/telas/continuar.jpg" alt="Fileira Continue assistindo com barras de progresso" loading="lazy"></div>
-      </article>
-      <article class="card w2 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg></div>
-        <h3>Pular abertura</h3>
-        <p>Botão para pular abertura e recapitulação, com horários do TheIntroDB e dos próprios usuários. Ou deixe pular sozinho.</p>
-        <span class="tag">TheIntroDB</span>
-      </article>
-      <article class="card w2 half reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 4l12 8-12 8V4z"/></svg></div>
-        <h3>Próximo episódio</h3>
-        <p>Cartão com contagem nos créditos e troca automática, sem sair da tela cheia.</p>
-      </article>
-      <article class="card w2 half reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></div>
-        <h3>Nada de “Sem recursos”</h3>
-        <p>Se o vídeo travar, a página recarrega sozinha e volta ao mesmo minuto.</p>
-      </article>
-      <article class="card w2 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></div>
-        <h3>Busca que entende erros</h3>
-        <p>“sobrenatual”, “breking bad” ou o nome em inglês: as sugestões com pôster aparecem enquanto você digita.</p>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.2 12.2L6.5 17.5l3.3-7.7 7.7-3.3-3.3 7.7zM12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg></div>
-        <h3>Explorar</h3>
-        <p>Navegue por gênero e época, procure pelo nome de um ator ou deixe a extensão sortear. Só aparece o que existe no catálogo.</p>
-        <div class="peek"><img src="assets/telas/explorar.jpg" alt="Tela Explorar com filtros e pôsteres" loading="lazy"></div>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 17.3l6.2 3.7-1.6-7 5.4-4.7-7.1-.6L12 2 9.1 8.7 2 9.3l5.4 4.7-1.6 7z"/></svg></div>
-        <h3>Para você</h3>
-        <p>Fileiras “Porque você assistiu…” e Em alta na semana, baseadas no que você vê. No celular, curta os títulos e jogue o dado do Surpreenda-me: ele sorteia algo com a sua cara e diz por quê.</p>
-        <span class="tag">NOVO</span>
-        <div class="peek"><img src="assets/telas/descobrir.jpg" alt="Fileiras Porque você assistiu e Em alta" loading="lazy"></div>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></div>
-        <h3>Reforço de áudio</h3>
-        <p>Som baixo? Aumente até 300%, com um limitador que segura os picos. Tudo processado no seu computador.</p>
-        <span class="tag">NOVO</span>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></div>
-        <h3>Minha lista e fila</h3>
-        <p>Guarde títulos direto dos pôsteres e monte a fila "A seguir" do que assistir depois.</p>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
-        <h3>Episódio novo</h3>
-        <p>Saiu episódio da série que você acompanha? Ela volta para o topo com o selo NOVO.</p>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 14H3V5h18v12zM10 8v6l5-3-5-3z"/></svg></div>
-        <h3>Página do título completa</h3>
-        <p>Classificação indicativa, nota, elenco com foto e trailer num player próprio.</p>
-      </article>
-      <article class="card w6 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6 6 6 0 0 1-.7 2.8l1.46 1.46A8 8 0 0 0 20 12a8 8 0 0 0-8-8zm0 14a6 6 0 0 1-6-6c0-1 .25-1.97.7-2.8L5.24 7.74A8 8 0 0 0 4 12a8 8 0 0 0 8 8v3l4-4-4-4v3z"/></svg></div>
-        <h3>Também no Zxplay, sincronizado</h3>
-        <p>Ligue o visual do Soflix no Zxplay (opcional, o Chrome pede permissão para o site) e tenha a mesma experiência nos dois. Viu metade de Sobrenatural na UniTV? Abra o Zxplay e ele está lá, no mesmo episódio e minuto.</p>
-        <ul class="points">
-          <li>Onde parei e episódios assistidos passam de um site para o outro, nos dois sentidos</li>
-          <li>Minha lista, curtidas e fila iguais nos dois; detalhes com nota, elenco, trailer e "Você também pode gostar"</li>
-          <li>Player com reforço de áudio, velocidade e próximo episódio; controle pelo celular também no Zxplay</li>
-          <li>No celular, a busca mostra em qual site cada título está e pergunta onde assistir; se o site não estiver aberto, o computador abre sozinho</li>
-        </ul>
-        <span class="tag">NOVO</span>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-        <h3>Match</h3>
-        <p>Sem saber o que ver? Deslize os cartões no celular, sozinho ou em dupla: quando os dois querem o mesmo título, dá match e ele vai para a Minha lista.</p>
-        <span class="tag">NOVO</span>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></div>
-        <h3>Universos, coleções e playlists</h3>
-        <p>Marvel, Star Wars e outros universos em ordem cronológica ou de lançamento, coleções de filmes e playlists suas que tocam em sequência no computador.</p>
-        <span class="tag">NOVO</span>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg></div>
-        <h3>Calendário de lançamentos</h3>
-        <p>Acompanhe séries e filmes e receba aviso no celular quando sair episódio ou estreia, com as datas do TMDB.</p>
-      </article>
-      <article class="card w3 reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14.5v-9l6 4.5-6 4.5z"/></svg></div>
-        <h3>Experiências</h3>
-        <p>Explore por clima e situação: "para rir sem pensar", "tenso do começo ao fim", "para ver em família" e muito mais.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="block wrap" id="telas">
-    <div class="center reveal">
-      <span class="eyebrow">Telas</span>
-      <h2>Veja como fica</h2>
-    </div>
-    <div class="tabs reveal" role="tablist" aria-label="Telas do Soflix">
-      <button role="tab" aria-selected="true" data-img="assets/telas/inicio.jpg" data-cap="Tela inicial com destaque em alta resolução e Continue assistindo.">Início</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/controle.jpg" data-cap="Soflix Remote: o celular vira controle remoto da UniTV no computador.">Celular</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/aovivo.jpg" data-cap="TV ao vivo com a programação do canal: agora, a seguir e a grade do dia.">Ao vivo</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/idioma.jpg" data-cap="Temporadas organizadas e seletor de áudio: dublado ou original, no mesmo minuto.">Idioma</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/titulo.jpg" data-cap="Episódios assistidos marcados, classificação, nota, trailer e elenco com foto.">Título</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/descobrir.jpg" data-cap="“Porque você assistiu” e Em alta, só com o que existe no catálogo.">Descobrir</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/explorar.jpg" data-cap="Explorar por gênero, época, ator ou no sorteio.">Explorar</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/busca.jpg" data-cap="“breking bad” vira Breaking Bad: a busca entende erros de digitação.">Busca</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/junto.jpg" data-cap="Assistir junto: sala com link ou código, fila de reprodução e regras do anfitrião.">Assistir junto</button>
-      <button role="tab" aria-selected="false" data-img="assets/telas/chat.jpg" data-cap="Chat sobre o vídeo: no modo stream as mensagens aparecem no canto e somem sozinhas.">Chat</button>
-    </div>
-    <figure class="gallery reveal">
-      <div class="frame flat">
-        <div class="chrome-bar"><i></i><i></i><i></i><span>uvweboficial.com</span></div>
-        <img id="galleryImg" src="assets/telas/inicio.jpg" alt="Tela do Soflix" width="1568" height="731">
+        <p class="fine">Sem anúncios. Conta opcional. Também no Edge, Brave e Opera.</p>
       </div>
-      <figcaption id="galleryCap">Tela inicial com destaque em alta resolução e Continue assistindo.</figcaption>
-    </figure>
+      <div class="hero-art">
+        <div class="desk"><img src="assets/telas/descobrir.jpg" alt="UniTV com o Soflix: fileiras Porque você assistiu Sobrenatural e Em alta esta semana" width="1568" height="731" fetchpriority="high"></div>
+        <div class="phone"><div class="screen"><img src="assets/telas/app-controle.jpg" alt="Soflix Remote no celular controlando Sobrenatural no computador" width="390" height="844"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- o que muda -->
+  <section id="o-que-muda">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">O que muda</p>
+        <h2>Seis coisas que você nota <span class="hl">no primeiro dia</span></h2>
+        <p>Roda no site que você já usa, com a sua conta. Não dá acesso a conteúdo: só arruma a casa.</p>
+      </div>
+
+      <ol class="eps">
+        <li class="ep">
+          <span class="ep-n" aria-hidden="true">1</span>
+          <div class="ep-thumb" style="--x: 0%; --y: 72%; --z: 1.85; --w: 62%"><img src="assets/telas/continuar.jpg" alt="Fileira Continue assistindo com a barra de progresso em cada capa" loading="lazy" width="1568" height="731"></div>
+          <div class="ep-body">
+            <h3 data-n="1">Continue de onde parou</h3>
+            <p>Episódio e minuto guardados. Travou ou recarregou? Volta no mesmo ponto.</p>
+          </div>
+        </li>
+        <li class="ep">
+          <span class="ep-n" aria-hidden="true">2</span>
+          <div class="ep-thumb" style="--x: 14%; --y: 22%; --z: 2.1; --w: 100%"><img src="assets/telas/titulo.jpg" alt="Lista de episódios com os já assistidos marcados" loading="lazy" width="1568" height="731"></div>
+          <div class="ep-body">
+            <h3 data-n="2">Pular abertura e próximo episódio</h3>
+            <p>Um clique pula a abertura. Nos créditos, o próximo entra sozinho.</p>
+          </div>
+        </li>
+        <li class="ep">
+          <span class="ep-n" aria-hidden="true">3</span>
+          <div class="ep-thumb" style="--x: 16%; --y: 58%; --z: 2.2; --w: 16%"><img src="assets/telas/idioma.jpg" alt="Seletor de temporada e de áudio: português dublado ou original" loading="lazy" width="1568" height="731"></div>
+          <div class="ep-body">
+            <h3 data-n="3">Dublado ou original</h3>
+            <p>Troque o áudio no meio da cena e continue no mesmo minuto.</p>
+          </div>
+        </li>
+        <li class="ep">
+          <span class="ep-n" aria-hidden="true">4</span>
+          <div class="ep-thumb" style="--x: 100%; --y: 40%; --z: 2; --w: 40%"><img src="assets/telas/aovivo.jpg" alt="TV ao vivo com a grade de programação do canal AXN" loading="lazy" width="1568" height="777"></div>
+          <div class="ep-body">
+            <h3 data-n="4">TV ao vivo com programação</h3>
+            <p>O que passa agora, o que vem depois e a grade do dia. No lugar do “No Data”.</p>
+          </div>
+        </li>
+        <li class="ep">
+          <span class="ep-n" aria-hidden="true">5</span>
+          <div class="ep-thumb" style="--x: 45%; --y: 18%; --z: 2.3"><img src="assets/telas/busca.jpg" alt="Busca com “breking bad” digitado e a sugestão Breaking Bad" loading="lazy" width="1568" height="731"></div>
+          <div class="ep-body">
+            <h3 data-n="5">Busca que entende erro</h3>
+            <p>Digitou “breking bad”? Breaking Bad aparece primeiro.</p>
+          </div>
+        </li>
+        <li class="ep">
+          <span class="ep-n" aria-hidden="true">6</span>
+          <div class="ep-thumb" style="--x: 0%; --y: 15%; --z: 1.7"><img src="assets/telas/descobrir.jpg" alt="Fileiras Porque você assistiu Sobrenatural e Em alta esta semana" loading="lazy" width="1568" height="731"></div>
+          <div class="ep-body">
+            <h3 data-n="6">“Porque você assistiu…”</h3>
+            <p>Sugestões pelo que você vê, só com o que existe no catálogo.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <section class="block wrap" id="privacidade">
-    <div class="reveal">
-      <span class="eyebrow">Privacidade</span>
-      <h2>Transparente sobre<br>o que sai do seu navegador</h2>
-      <p class="sub">Sem conta, as preferências e o progresso ficam só no seu computador. Nada é vendido nem usado para anúncios.</p>
+  <!-- celular -->
+  <div class="band" id="celular">
+    <div class="wrap remote" id="phoneShow">
+      <div>
+        <p class="kicker">Soflix Remote</p>
+        <h2>O celular vira <span class="hl">controle remoto</span></h2>
+        <p class="intro">Entre <a href="https://control.uniskin.appsy.app.br/" rel="noopener">no app</a> com a mesma conta e comande o computador do sofá.</p>
+        <ol class="ps-list" aria-label="Telas do Soflix Remote">
+          <li><button type="button" aria-current="true"><b>Início</b><span>Continue assistindo e busca na UniTV e no Zxplay.</span><i class="ps-bar"></i></button></li>
+          <li><button type="button"><b>Controle</b><span>Play, minutagem, volume, idioma e legenda.</span><i class="ps-bar"></i></button></li>
+          <li><button type="button"><b>Episódios</b><span>Temporadas, áudio e assistidos marcados.</span><i class="ps-bar"></i></button></li>
+          <li><button type="button"><b>Explorar</b><span>O catálogo inteiro, mesmo com o PC desligado.</span><i class="ps-bar"></i></button></li>
+          <li><button type="button"><b>Calendário</b><span>Estreias e episódios novos, com aviso.</span><i class="ps-bar"></i></button></li>
+        </ol>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <img src="assets/telas/app-inicio.jpg" alt="Soflix Remote: início" width="390" height="844" class="on">
+          <img src="assets/telas/app-controle.jpg" alt="Soflix Remote: controle" width="390" height="844" loading="lazy">
+          <img src="assets/telas/app-episodios.jpg" alt="Soflix Remote: episódios" width="390" height="844" loading="lazy">
+          <img src="assets/telas/app-explorar.jpg" alt="Soflix Remote: explorar" width="390" height="844" loading="lazy">
+          <img src="assets/telas/app-calendario.jpg" alt="Soflix Remote: calendário de lançamentos" width="390" height="844" loading="lazy">
+        </div>
+      </div>
     </div>
-    <div class="privacy">
-      <ul class="list reveal">
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Nomes dos títulos</b><span>vão ao servidor do Soflix para buscar capas, elenco e episódios no TMDB.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Horários de abertura</b><span>são consultados no TheIntroDB direto do seu navegador.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Conta opcional</b><span>guarda e-mail, um hash da senha, o progresso (da UniTV e do Zxplay), a Minha lista e as playlists. Dá para excluir a qualquer momento.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Controle pelo celular</b><span>o que está tocando e os comandos passam pelo servidor só na memória e só entre os aparelhos da sua conta.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Programação da TV</b><span>só o nome do canal vai ao servidor; as grades vêm de fontes públicas, baixadas pelo servidor.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Gosto da conta</b><span>nome, foto, gêneros e títulos curtidos ficam na sua conta. O “Para você” e o Surpreenda-me são calculados no servidor do Soflix a partir deles e do seu progresso, sem ir a ninguém.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Assistir junto</b><span>o nome da sala, o chat e o que a sala assiste ficam só na memória do servidor enquanto a sala existe. Nenhum vídeo passa por ele.</span></div></li>
-      </ul>
-      <ul class="list reveal">
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Sem rastreadores</b><span>nada de análise de uso, anúncios ou perfil de comportamento.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Segurança</b><span>para barrar ataques, o servidor registra o IP e o navegador das entradas na conta (180 dias) e dos pedidos suspeitos (30 dias).</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Só onde você escolher</b><span>a extensão roda na UniTV e, se você ligar, no Zxplay (o Chrome pede permissão). Não roda em outros sites e não lê a sua senha desses sites.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><div><b>Política completa</b><span>tudo detalhado na <a href="loja/politica-de-privacidade.html">política de privacidade</a>.</span></div></li>
-      </ul>
+  </div>
+
+  <!-- assistir junto -->
+  <section id="junto">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="kicker">Soflix Party</p>
+        <h2>Assistir junto <span class="badge">BETA</span></h2>
+        <p>Mande o link da sala. Play, pausa e episódio ficam iguais para todo mundo.</p>
+        <ul class="facts">
+          <li>Chat, também por cima do vídeo</li>
+          <li>Fila com episódios ou filmes</li>
+          <li>O anfitrião decide quem controla</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <div class="frame"><img src="assets/telas/junto.jpg" alt="Painel Assistir junto com a fila de episódios aberta ao lado do player" loading="lazy" width="1568" height="731"></div>
+      </figure>
     </div>
   </section>
 
-  <section class="block wrap" id="perguntas">
-    <div class="center reveal">
-      <span class="eyebrow">Perguntas</span>
-      <h2>Dúvidas comuns</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal"><summary>O Soflix é da UniTV ou do Zxplay?</summary><p>Não. É um projeto independente e não oficial. Ele só muda a aparência e acrescenta funções no site que você já acessa com a sua própria conta da UniTV; não dá acesso a nenhum conteúdo.</p></details>
-      <details class="reveal"><summary>Preciso criar conta?</summary><p>Não. Quase tudo funciona sem conta. A conta serve para levar o Continue assistindo e a Minha lista para outro computador e para usar o celular como controle.</p></details>
-      <details class="reveal"><summary>Como funciona o Assistir junto?</summary><p>Abra um filme ou série, clique em “Assistir junto”, digite seu nome e crie a sala. Mande o link (ou o código de 8 letras) para os amigos: cada um precisa do Soflix instalada e da própria conta da UniTV. Quem cria a sala é o anfitrião e escolhe o que os convidados podem fazer. É uma função em teste (beta).</p></details>
-      <details class="reveal"><summary>Como uso o celular como controle?</summary><p>Crie uma conta pelo ícone do Soflix no Chrome (é grátis). No celular, abra <b>control.uniskin.appsy.app.br</b> e entre com a mesma conta: o computador com a UniTV aberta aparece sozinho. Dá para instalar o controle como app na tela inicial do celular.</p></details>
-      <details class="reveal"><summary>Como funciona o Surpreenda-me?</summary><p>No celular, abra Explorar e toque no dado. Ele sorteia um filme ou série da UniTV que você ainda não começou, pelo que você assistiu (quanto tempo de cada título), pelo que você curtiu e pelos gêneros que escolheu, e diz o motivo, como “Porque você assistiu Sobrenatural”. Na Conta dá para escolher se o sorteio é de filmes, séries ou os dois.</p></details>
-      <details class="reveal"><summary>De onde vem a programação da TV?</summary><p>De grades de programação públicas e gratuitas (BrazilTVEPG e IPTV-EPG.org), que o servidor do Soflix baixa algumas vezes por dia e liga aos canais da UniTV pelo nome. Afiliadas regionais usam a grade nacional da rede. Canais sem grade continuam mostrando o "No Data" do site.</p></details>
-      <details class="reveal"><summary>Funciona no Zxplay?</summary><p>Sim. No ícone do Soflix, abra Ajustes e ligue "Visual no Zxplay"; o Chrome pede permissão para o site. Quem entra no Zxplay é você, com a sua conta de lá. Com a conta do Soflix, o onde parei, os episódios assistidos, a Minha lista e as curtidas ficam iguais nos dois sites.</p></details>
-      <details class="reveal"><summary>É grátis?</summary><p>Sim, sem anúncios e sem assinatura.</p></details>
-      <details class="reveal"><summary>Como desativo ou ajusto?</summary><p>Clique no ícone do Soflix no Chrome: dá para desligar o visual, mudar o tamanho dos pôsteres, ligar o pulo automático de abertura e mais. Remover a extensão apaga tudo o que ela guardou no navegador.</p></details>
-      <details class="reveal"><summary>Funciona em outros navegadores?</summary><p>Funciona no Chrome e em navegadores baseados nele, como Edge, Brave e Opera.</p></details>
+  <!-- zxplay -->
+  <section id="zxplay">
+    <div class="wrap sync">
+      <div class="copy">
+        <p class="kicker">Soflix Sync</p>
+        <h2>Começou num site, <span class="hl">termina no outro</span></h2>
+        <p>Ligue o Soflix no Zxplay e o onde parei, a Minha lista e as curtidas ficam iguais nos dois.</p>
+      </div>
+      <div class="sync-card" aria-label="Exemplo: o mesmo episódio, no mesmo minuto, nos dois sites">
+        <div class="sync-title"><b>Sobrenatural</b><span>T8 · E15</span></div>
+        <div class="site">
+          <div class="site-row"><span class="chip" style="--c: #e50914">UniTV</span><span>parou em 24:16</span></div>
+          <div class="track" style="--p: 57%"><i class="fill"></i><i class="knob"></i></div>
+        </div>
+        <div class="site">
+          <div class="site-row"><span class="chip" style="--c: #8b5cf6">Zxplay</span><span>abre em 24:16</span></div>
+          <div class="track" style="--p: 57%"><i class="fill"></i><i class="knob"></i></div>
+        </div>
+        <p class="sync-note">Precisa de conta do Soflix.</p>
+      </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="final reveal">
-      <h2>Pronto para assistir melhor?</h2>
-      <p class="sub" style="margin:0 auto 30px">Instale em segundos. Na próxima vez que abrir a UniTV, ela já estará de cara nova. O Zxplay você liga quando quiser.</p>
-      <a class="btn primary store-link" href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" target="_blank" rel="noopener"><span class="store-text">Adicionar ao Chrome — é grátis</span></a>
+  <!-- e mais -->
+  <section id="mais">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">E mais</p>
+        <h2>As coisas pequenas</h2>
+      </div>
+      <div class="more">
+        <div><h3>Minha lista e fila</h3><p>Guarde direto do pôster.</p></div>
+        <div><h3>Episódio novo</h3><p>A série sobe para o topo com o selo NOVO.</p></div>
+        <div><h3>Página do título</h3><p>Nota, classificação, elenco e trailer.</p></div>
+        <div><h3>Match</h3><p>Deslize cartões em dupla e ache o que ver.</p></div>
+        <div><h3>Surpreenda-me</h3><p>Um sorteio com a sua cara, e o porquê.</p></div>
+        <div><h3>Universos e coleções</h3><p>Marvel, Star Wars e outros em ordem.</p></div>
+        <div><h3>Calendário</h3><p>Aviso no celular quando sai episódio.</p></div>
+        <div><h3>Experiências</h3><p>“Para rir sem pensar”, “tenso do começo ao fim”.</p></div>
+        <div><h3>Reforço de áudio</h3><p>Volume até 300%, sem estourar.</p></div>
+      </div>
     </div>
   </section>
+
+  <!-- privacidade -->
+  <section id="privacidade">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Privacidade</p>
+        <h2>O que sai do seu navegador</h2>
+        <p>Sem conta, tudo fica no seu computador. Nada é vendido nem vira anúncio.</p>
+      </div>
+      <table class="ptable">
+        <thead><tr><th scope="col">O quê</th><th scope="col">Para onde</th><th scope="col">Detalhe</th></tr></thead>
+        <tbody>
+          <tr><td>Nome do título aberto</td><td>Servidor do Soflix → TMDB</td><td>Para buscar capa, elenco e episódios.</td></tr>
+          <tr><td>Horários de abertura</td><td>TheIntroDB, direto do navegador</td><td>Não passa pelo nosso servidor.</td></tr>
+          <tr><td>Conta (opcional)</td><td>Servidor do Soflix</td><td>E-mail, hash da senha, progresso, listas e gostos. Dá para excluir quando quiser.</td></tr>
+          <tr><td>Celular e Assistir junto</td><td>Servidor do Soflix, só na memória</td><td>Só entre os seus aparelhos ou a sala. Nenhum vídeo passa por ele.</td></tr>
+          <tr><td>Programação da TV</td><td>Servidor do Soflix</td><td>Só o nome do canal.</td></tr>
+          <tr><td>Segurança</td><td>Servidor do Soflix</td><td>IP e navegador das entradas na conta (180 dias) e de pedidos suspeitos (30 dias).</td></tr>
+        </tbody>
+      </table>
+      <div class="pnote">
+        <p>Sem análise de uso e sem rastreadores.</p>
+        <a href="loja/politica-de-privacidade.html">Política de privacidade completa →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- perguntas -->
+  <section id="perguntas">
+    <div class="wrap faq-grid">
+      <div class="head-side">
+        <p class="kicker">Perguntas</p>
+        <h2>Antes de instalar</h2>
+        <p>Ficou alguma? Pergunte <a href="https://github.com/z3ro-devolopers/UniSkin/issues" rel="noopener">no GitHub</a>.</p>
+      </div>
+      <div class="faq">
+        <details><summary>O Soflix é da UniTV ou do Zxplay?</summary><p>Não. É um projeto independente. Ele só muda o site que você já acessa com a sua conta; não dá acesso a conteúdo.</p></details>
+        <details><summary>É grátis?</summary><p>Sim, sem anúncios e sem assinatura.</p></details>
+        <details><summary>Preciso criar conta?</summary><p>Não. A conta serve para levar o progresso para outro aparelho, sincronizar com o Zxplay e usar o celular como controle.</p></details>
+        <details><summary>Como uso o celular como controle?</summary><p>Crie a conta pelo ícone do Soflix no Chrome. No celular, abra <b>control.uniskin.appsy.app.br</b> e entre com a mesma conta. O computador aparece sozinho.</p></details>
+        <details><summary>Como funciona o Assistir junto?</summary><p>Num filme ou série, clique em “Assistir junto” e crie a sala. Mande o link: cada amigo precisa do Soflix e da própria conta da UniTV.</p></details>
+        <details><summary>Funciona no Zxplay?</summary><p>Sim. No ícone do Soflix, abra Ajustes e ligue “Visual no Zxplay”. O Chrome pede permissão para o site.</p></details>
+        <details><summary>De onde vem a programação da TV?</summary><p>De grades públicas (BrazilTVEPG e IPTV-EPG.org), atualizadas algumas vezes por dia.</p></details>
+        <details><summary>Como desativo ou ajusto?</summary><p>Pelo ícone do Soflix no Chrome. Remover a extensão apaga tudo o que ela guardou.</p></details>
+        <details><summary>Funciona em outros navegadores?</summary><p>No Chrome e nos baseados nele: Edge, Brave e Opera.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="end wrap">
+    <div class="end-box">
+      <div>
+        <h2>Bora assistir?</h2>
+        <p>Instale agora. A UniTV já abre de cara nova.</p>
+      </div>
+      <a class="btn btn-dark store-link" href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" target="_blank" rel="noopener">Adicionar ao Chrome</a>
+    </div>
+  </div>
 </main>
 
-<footer class="wrap">
-  <div class="links"><a href="#recursos">Recursos</a><a href="loja/politica-de-privacidade.html">Privacidade</a><a href="https://github.com/z3ro-devolopers/UniSkin" rel="noopener">GitHub</a></div>
-  Soflix é um projeto independente e não é feito, mantido nem endossado pela UniTV nem pelo Zxplay. UniTV e Zxplay são marcas de seus respectivos donos.<br>
-  Dados e imagens de filmes e séries: <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="loja/politica-de-privacidade.html">Política de privacidade</a>
+      <a href="https://github.com/z3ro-devolopers/UniSkin" rel="noopener">GitHub</a>
+      <a href="https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln" rel="noopener">Chrome Web Store</a>
+    </div>
+    <div class="legal">
+      <p>Soflix é um projeto independente e não é feito, mantido nem endossado pela UniTV nem pelo Zxplay. UniTV e Zxplay são marcas de seus respectivos donos.</p>
+      <p>Dados e imagens de filmes e séries: <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+    </div>
+  </div>
 </footer>
 
 <script>
-  // Link da extensão na Chrome Web Store: todos os botões de instalar apontam para ele.
-  const STORE_URL = "https://chromewebstore.google.com/detail/lmadiichfednomildbghpkmiejabbcln";
-  document.querySelectorAll(".store-link").forEach((a) => {
-    if (STORE_URL) { a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; a.querySelector(".store-text") && (a.querySelector(".store-text").textContent = "Adicionar ao Chrome — é grátis"); }
-    else if (a.querySelector(".store-text")) a.setAttribute("aria-disabled", "true");
-  });
+  // borda do topo só depois de rolar
+  const top_ = document.getElementById("top");
+  const onScroll = () => top_.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // entrada suave ao rolar
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-  // a moldura do destaque "deita" e endireita ao rolar
-  const frame = document.getElementById("heroFrame");
-  const flat = () => frame.classList.toggle("flat", scrollY > 80);
-  addEventListener("scroll", flat, { passive: true }); flat();
-
-  // brilho que segue o mouse nos cartões
-  document.querySelectorAll(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-    c.style.setProperty("--my", (e.clientY - r.top) + "px");
-  }));
-
-  // celular do cartão "Controle pelo celular": troca de tela sozinho (para ao passar o mouse, ao focar e fora da tela)
+  // Soflix Remote: troca de tela sozinho; para ao passar o mouse, ao focar e fora da tela
   (() => {
     const box = document.getElementById("phoneShow");
     if (!box) return;
-    const btns = [...box.querySelectorAll(".ps-list button")], shots = [...box.querySelectorAll(".ps-screen img")];
-    const DUR = 3600;
+    const btns = [...box.querySelectorAll(".ps-list button")], shots = [...box.querySelectorAll(".screen img")];
+    const DUR = 4000;
     box.style.setProperty("--ps-dur", DUR + "ms");
     let i = 0, timer = 0, visible = false, held = false;
     const go = (n) => {
       if (n === i) return;
-      shots[i].classList.remove("on"); shots[i].classList.add("out");
-      const old = shots[i];
-      setTimeout(() => old.classList.remove("out"), 700);
+      shots[i].classList.remove("on");
       i = (n + shots.length) % shots.length;
       shots[i].classList.add("on");
       btns.forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      const list = box.querySelector(".ps-list"); // no celular as telas viram abas: a ativa fica à vista
-      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: btns[i].parentElement.offsetLeft - 16, behavior: "smooth" });
       restart();
     };
     const restart = () => {
@@ -618,21 +548,6 @@
     box.addEventListener("focusout", () => { held = false; restart(); });
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; restart(); }, { threshold: 0.35 }).observe(box);
   })();
-
-  // galeria com abas
-  const tabs = [...document.querySelectorAll(".tabs button")], img = document.getElementById("galleryImg"), cap = document.getElementById("galleryCap");
-  const show = (b) => {
-    tabs.forEach((t) => t.setAttribute("aria-selected", String(t === b)));
-    img.style.opacity = 0;
-    setTimeout(() => { img.src = b.dataset.img; img.alt = b.dataset.cap; cap.textContent = b.dataset.cap; img.style.opacity = 1; }, 180);
-  };
-  tabs.forEach((b) => b.addEventListener("click", () => show(b)));
-  document.querySelector(".tabs").addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
-    const n = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
-    n.focus(); show(n);
-  });
 </script>
 </body>
 </html>
